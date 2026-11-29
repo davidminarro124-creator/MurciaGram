@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="Descubre los pueblos, paisajes, patrimonio y gastronomía de la Región de Murcia con MurciaGram.">
+    <meta property="og:title" content="MurciaGram | Descubre Murcia">
+    <meta property="og:description" content="Inspírate y encuentra tu próxima escapada por la Región de Murcia.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <title>MurciaGram | Descubre Murcia</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="cabecera">
+        <a class="logo" href="#" aria-label="MurciaGram, inicio">✦ MurciaGram</a>
+        <nav class="menu" aria-label="Navegación principal">
+            <a class="activo" href="#galeria">Explorar</a>
+            <a href="#sobre">Sobre Murcia</a>
+        </nav>
+        <a class="boton-cabecera" href="#galeria">Descubrir ↗</a>
+    </header>
+
+    <aside class="lateral">
+        <p class="titulo-lateral">EXPLORA</p>
+        <a class="enlace-lateral seleccionado" href="#galeria">✦ Todo Murcia</a>
+        <a class="enlace-lateral" href="#galeria">⌂ Pueblos</a>
+        <a class="enlace-lateral" href="#galeria">♧ Naturaleza</a>
+        <a class="enlace-lateral" href="#galeria">◈ Patrimonio</a>
+        <section class="nota-lateral">
+            <span>☀</span>
+            <h2>Tu próxima escapada</h2>
+            <p>Encuentra inspiración en cada rincón de nuestra región.</p>
+        </section>
+    </aside>
+
+    <main class="contenido">
+        <section class="presentacion">
+            <p class="etiqueta">REGIÓN DE MURCIA · ESPAÑA</p>
+            <h1>Un lugar.<br><span>Mil historias.</span></h1>
+            <p class="texto-presentacion">Descubre lugares que te harán querer perderte por Murcia.</p>
+            <div class="categorias">
+                <a class="categoria categoria-activa" href="#galeria">Todo</a>
+                <a class="categoria" href="#galeria">Naturaleza</a>
+                <a class="categoria" href="#galeria">Cultura</a>
+                <a class="categoria" href="#galeria">Gastronomía</a>
+            </div>
+        </section>
+
+        <section id="galeria" class="galeria">
+            <h2 class="titulo-galeria">Lugares para descubrir <span>✦</span></h2>
+
+            <article class="tarjeta">
+                <input class="favorito" type="checkbox" id="favorito-lorca">
+                <div class="imagen-tarjeta">
+                    <picture>
+                        <source media="(width <= 600px)">
+                        <img src="img/Lorca.jpeg" alt="Paisaje de Lorca" loading="lazy">
+                    </picture>
+                    <div class="capa">
+                        <p>Historia y encanto entre calles llenas de tradición.</p>
+                        <div class="acciones">
+                            <label class="corazon" for="favorito-lorca" aria-label="Marcar Lorca como favorito">♡</label>
+                            <a class="externo" href="https://www.lorca.es/" target="_blank" rel="noopener" aria-label="Web oficial de Lorca">↗</a>
+                        </div>
+                    </div>
+                    <span class="etiqueta-tarjeta">PATRIMONIO</span>
+                </div>
+                <div class="info-tarjeta">
+                    <div><h3>Lorca</h3><p>La ciudad del sol</p></div><span class="flecha">↗</span>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <input class="favorito" type="checkbox" id="favorito-cartagena">
+                <div class="imagen-tarjeta">
+                    <picture>
+                        <source media="(width <= 600px)">
+                        <img src="img/Cartagena.jpg" alt="Costa mediterránea de Cartagena" loading="lazy">
+                    </picture>
+                    <div class="capa">
+                        <p>Un puerto con siglos de historia y un mar azul.</p>
+                        <div class="acciones">
+                            <label class="corazon" for="favorito-cartagena" aria-label="Marcar Cartagena como favorito">♡</label>
+                            <a class="externo" href="https://www.cartagena.es/" target="_blank" rel="noopener" aria-label="Web oficial de Cartagena">↗</a>
+                        </div>
+                    </div>
+                    <span class="etiqueta-tarjeta">MAR Y CULTURA</span>
+                </div>
+                <div class="info-tarjeta">
+                    <div><h3>Cartagena</h3><p>Historia junto al mar</p></div><span class="flecha">↗</span>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <input class="favorito" type="checkbox" id="favorito-caravaca">
+                <div class="imagen-tarjeta">
+                    <picture>
+                        <source media="(width <= 600px)">
+                        <img src="img/Caravaca.jpg" alt="Arquitectura de Caravaca" loading="lazy">
+                    </picture>
+                    <div class="capa">
+                        <p>Tradición, plazas y rincones con alma.</p>
+                        <div class="acciones">
+                            <label class="corazon" for="favorito-caravaca" aria-label="Marcar Caravaca como favorito">♡</label>
+                            <a class="externo" href="https://www.caravaca.org/" target="_blank" rel="noopener" aria-label="Web oficial de Caravaca">↗</a>
+                        </div>
+                    </div>
+                    <span class="etiqueta-tarjeta">CULTURA</span>
+                </div>
+                <div class="info-tarjeta">
+                    <div><h3>Caravaca</h3><p>Ciudad de la Cruz</p></div><span class="flecha">↗</span>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <input class="favorito" type="checkbox" id="favorito-aguilas">
+                <div class="imagen-tarjeta">
+                    <picture>
+                        <source media="(width <= 600px)">
+                        <img src="img/Aguilas.jpg" alt="Paisaje natural de costa en Águilas" loading="lazy">
+                    </picture>
+                    <div class="capa">
+                        <p>Calas, acantilados y luz mediterránea.</p>
+                        <div class="acciones">
+                            <label class="corazon" for="favorito-aguilas" aria-label="Marcar Águilas como favorito">♡</label>
+                            <a class="externo" href="https://www.ayuntamientodeaguilas.org/" target="_blank" rel="noopener" aria-label="Web oficial de Águilas">↗</a>
+                        </div>
+                    </div>
+                    <span class="etiqueta-tarjeta">NATURALEZA</span>
+                </div>
+                <div class="info-tarjeta">
+                    <div><h3>Águilas</h3><p>La costa que enamora</p></div><span class="flecha">↗</span>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <input class="favorito" type="checkbox" id="favorito-mula">
+                <div class="imagen-tarjeta">
+                    <picture>
+                        <source media="(width <= 600px)">
+                        <img src="img/Mula.jpg" alt="Arquitectura y casco antiguo de Mula" loading="lazy">
+                    </picture>
+                    <div class="capa">
+                        <p>Un casco antiguo lleno de rincones por descubrir.</p>
+                        <div class="acciones">
+                            <label class="corazon" for="favorito-mula" aria-label="Marcar Mula como favorito">♡</label>
+                            <a class="externo" href="https://www.mula.es/" target="_blank" rel="noopener" aria-label="Web oficial de Mula">↗</a>
+                        </div>
+                    </div>
+                    <span class="etiqueta-tarjeta">PUEBLOS</span>
+                </div>
+                <div class="info-tarjeta">
+                    <div><h3>Mula</h3><p>Tradición en cada calle</p></div><span class="flecha">↗</span>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <input class="favorito" type="checkbox" id="favorito-murcia">
+                <div class="imagen-tarjeta">
+                    <picture>
+                        <source media="(width <= 600px)">
+                        <img src="img/Murcia.jpeg" alt="Vista urbana al atardecer" loading="lazy">
+                    </picture>
+                    <div class="capa">
+                        <p>Una ciudad vibrante, abierta y llena de sabor.</p>
+                        <div class="acciones">
+                            <label class="corazon" for="favorito-murcia" aria-label="Marcar Murcia como favorito">♡</label>
+                            <a class="externo" href="https://www.murcia.es/" target="_blank" rel="noopener" aria-label="Web oficial de Murcia">↗</a>
+                        </div>
+                    </div>
+                    <span class="etiqueta-tarjeta">GASTRONOMÍA</span>
+                </div>
+                <div class="info-tarjeta">
+                    <div><h3>Murcia</h3><p>La huerta y su capital</p></div><span class="flecha">↗</span>
+                </div>
+            </article>
+        </section>
+
+        <section class="sobre" id="sobre">
+            <p class="etiqueta">HECHO CON ORGULLO</p>
+            <h2>Murcia, para descubrirla.</h2>
+            <p>MurciaGram reúne inspiración para tu próxima escapada por la Región de Murcia.</p>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <p>© 2026 MurciaGram · Descubre la Región de Murcia</p>
+        <a href="#galeria">Volver arriba ↑</a>
+    </footer>
+</body>
+</html>

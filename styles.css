@@ -1,0 +1,595 @@
+/* MurciaGram - CSS Mobile First */
+:root {
+    --verde: #245c45;
+    --verde-oscuro: #173d2e;
+    --lima: #d8f36a;
+    --fondo: #f5f6f0;
+    --texto: #26382e;
+    --gris: #748078;
+    --borde: #e6e9e2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--fondo);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* CABECERA */
+.cabecera {
+    background-color: white;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.logo {
+    color: var(--verde);
+    font-size: 1.3rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.menu {
+    display: none;
+    gap: 25px;
+    color: var(--gris);
+    font-size: .9rem;
+}
+
+.menu a:hover,
+.menu .activo {
+    color: var(--verde);
+}
+
+.boton-cabecera {
+    background-color: var(--verde);
+    color: white;
+    padding: 11px 15px;
+    border-radius: 25px;
+    font-size: .8rem;
+    font-weight: bold;
+}
+
+/* MENU LATERAL: solo escritorio */
+.lateral {
+    display: none;
+}
+
+/* CONTENIDO PRINCIPAL */
+.contenido {
+    padding: 30px 5% 50px;
+}
+
+.presentacion {
+    margin-bottom: 30px;
+}
+
+.etiqueta {
+    color: var(--verde);
+    font-size: .7rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 0 0 12px;
+}
+
+.presentacion h1 {
+    font-size: clamp(2.5rem, 9vw, 4.2rem);
+    line-height: .98;
+    letter-spacing: -2px;
+    margin: 0;
+}
+
+.presentacion h1 span {
+    color: var(--verde);
+}
+
+.texto-presentacion {
+    color: var(--gris);
+    line-height: 1.6;
+    max-width: 430px;
+    margin: 16px 0 20px;
+}
+
+.categorias {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+.categoria {
+    background-color: white;
+    border: 1px solid #dfe4dc;
+    color: #647068;
+    border-radius: 25px;
+    padding: 9px 15px;
+    font-size: .8rem;
+    white-space: nowrap;
+}
+
+.categoria-activa {
+    background-color: var(--verde);
+    color: white;
+    border-color: var(--verde);
+}
+
+/* GALERÍA: móvil, una columna con Flexbox */
+.galeria {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.titulo-galeria {
+    font-size: 1.5rem;
+    margin: 0 0 5px;
+}
+
+.titulo-galeria span {
+    color: var(--verde);
+}
+
+/* TARJETAS */
+.tarjeta {
+    position: relative;
+    min-width: 0;
+    background-color: white;
+    border: 1px solid rgba(32, 63, 45, .1);
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(27, 55, 39, .07);
+    transition: transform .3s cubic-bezier(.2, .8, .2, 1),
+                box-shadow .3s ease,
+                border-color .3s ease;
+}
+
+/* Ocultamos el checkbox pero sigue funcionando */
+.favorito {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.imagen-tarjeta {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+    background-color: #dfe5dc;
+}
+
+.imagen-tarjeta picture,
+.imagen-tarjeta img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.imagen-tarjeta img {
+    object-fit: cover;
+    transition: transform .4s ease, filter .3s ease;
+}
+
+.capa {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 18px;
+    color: white;
+    background: linear-gradient(transparent 25%, rgba(10, 25, 16, .78));
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+.capa p {
+    max-width: 240px;
+    margin: 0;
+    line-height: 1.4;
+    font-weight: bold;
+}
+
+.acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+}
+
+.corazon,
+.externo {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background-color: white;
+    color: var(--verde);
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.etiqueta-tarjeta {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background-color: rgba(255, 255, 255, .93);
+    color: var(--verde);
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: .6rem;
+    font-weight: bold;
+    letter-spacing: .8px;
+}
+
+.info-tarjeta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px;
+    transition: background-color .3s ease;
+}
+
+.info-tarjeta h3 {
+    margin: 0 0 5px;
+    font-size: 1.15rem;
+}
+
+.info-tarjeta p {
+    margin: 0;
+    color: var(--gris);
+    font-size: .82rem;
+}
+
+.flecha {
+    color: var(--verde);
+    font-size: 1.2rem;
+}
+
+/* FAVORITO: estado permanente mediante checkbox */
+.favorito:checked ~ .info-tarjeta {
+    background-color: #edf5e6;
+    border-top: 2px solid var(--verde);
+}
+
+.favorito:checked ~ .imagen-tarjeta .corazon {
+    background-color: var(--lima);
+    color: #8c2c32;
+}
+
+.favorito:checked ~ .imagen-tarjeta .corazon::after {
+    content: "♥";
+}
+
+.favorito:checked ~ .imagen-tarjeta .corazon {
+    font-size: 0;
+}
+
+.favorito:checked ~ .imagen-tarjeta .corazon::after {
+    font-size: 1.25rem;
+}
+
+/* BLOQUE SOBRE MURCIA */
+.sobre {
+    margin-top: 50px;
+    padding: 25px;
+    background-color: #eaf0e7;
+    border-radius: 18px;
+}
+
+.sobre h2 {
+    margin: 0 0 10px;
+    font-size: 1.7rem;
+}
+
+.sobre p:last-child {
+    color: #647068;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* PIE DE PÁGINA */
+.pie {
+    padding: 22px 5%;
+    border-top: 1px solid var(--borde);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: var(--gris);
+    font-size: .78rem;
+}
+
+.pie p {
+    margin: 0;
+}
+
+.pie a {
+    color: var(--verde);
+    font-weight: bold;
+}
+
+/* TABLET: de 600px a 800px, galería de dos columnas */
+@media (width >= 600px) and (width <= 800px) {
+    .menu {
+        display: flex;
+    }
+
+    .contenido {
+        padding: 38px 5% 55px;
+    }
+
+    .galeria {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+    }
+
+    .titulo-galeria {
+        grid-column: 1 / -1;
+    }
+
+    .imagen-tarjeta {
+        height: 260px;
+    }
+
+    .pie {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+/* ESCRITORIO: estructura general con Grid */
+@media (width > 800px) {
+    body {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        grid-template-rows: auto 1fr auto;
+        min-height: 100vh;
+    }
+
+    .cabecera {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        padding: 20px 4%;
+    }
+
+    .menu {
+        display: flex;
+    }
+
+    .lateral {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 35px 20px;
+        background-color: white;
+        border-right: 1px solid var(--borde);
+
+        /* Barra lateral fija en escritorio */
+        position: fixed;
+        top: 80px;
+        bottom: 0;
+        left: 0;
+        width: 220px;
+        overflow-y: auto;
+        z-index: 10;
+    }
+
+    .titulo-lateral {
+        margin: 0 0 8px 10px;
+        color: #9aa39b;
+        font-size: .68rem;
+        font-weight: bold;
+        letter-spacing: 1.5px;
+    }
+
+    .enlace-lateral {
+        padding: 13px 12px;
+        border-radius: 12px;
+        color: #69756c;
+        font-size: .88rem;
+    }
+
+    .enlace-lateral:hover,
+    .enlace-lateral.seleccionado {
+        background-color: #edf3eb;
+        color: var(--verde);
+    }
+
+    .nota-lateral {
+        margin-top: auto;
+        padding: 18px;
+        background-color: var(--verde);
+        color: white;
+        border-radius: 16px;
+    }
+
+    .nota-lateral span {
+        color: var(--lima);
+        font-size: 1.5rem;
+    }
+
+    .nota-lateral h2 {
+        font-size: 1rem;
+        margin: 12px 0 8px;
+    }
+
+    .nota-lateral p {
+        color: #d3e1d6;
+        font-size: .78rem;
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    .contenido {
+        grid-column: 2;
+        grid-row: 2;
+        padding: 42px 4% 60px;
+    }
+
+    .presentacion {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: end;
+    }
+
+    .presentacion .etiqueta,
+    .presentacion h1,
+    .texto-presentacion {
+        grid-column: 1;
+    }
+
+    .presentacion h1 {
+        font-size: 4.3rem;
+    }
+
+    .categorias {
+        grid-column: 2;
+        grid-row: 2 / 4;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .galeria {
+        display: flex;
+        flex-flow: row wrap;
+        align-items: flex-start;
+        gap: 22px;
+    }
+
+    .titulo-galeria {
+        width: 100%;
+    }
+
+    .tarjeta {
+        flex: 1 1 240px;
+        max-width: calc(33.333% - 15px);
+    }
+
+    .imagen-tarjeta {
+        height: 270px;
+    }
+
+    .tarjeta:hover,
+    .tarjeta:focus-within {
+        transform: scale(1.025);
+        box-shadow: 0 14px 32px rgba(27, 55, 39, .16);
+        border-color: #b7c9b9;
+    }
+
+    .tarjeta:hover .capa,
+    .tarjeta:focus-within .capa {
+        opacity: 1;
+    }
+
+    .tarjeta:hover img,
+    .tarjeta:focus-within img {
+        filter: brightness(.78);
+        transform: scale(1.06);
+    }
+
+    .pie {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 24px 4%;
+        background-color: white;
+    }
+}
+
+/* Foco de teclado */
+a:focus-visible,
+.corazon:focus-visible,
+.externo:focus-visible {
+    outline: 3px solid var(--lima);
+    outline-offset: 3px;
+}
+
+/* IMPRESIÓN */
+@media print {
+    body {
+        display: block;
+        background-color: #fff;
+        color: #000;
+    }
+
+    .cabecera,
+    .lateral,
+    .boton-cabecera,
+    .menu,
+    .categorias,
+    .acciones,
+    .etiqueta-tarjeta,
+    .pie a {
+        display: none !important;
+    }
+
+    .contenido {
+        padding: 0;
+    }
+
+    .presentacion h1,
+    .presentacion h1 span {
+        color: #000;
+    }
+
+    .galeria {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .tarjeta {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+    }
+
+    .imagen-tarjeta {
+        height: 150px;
+    }
+
+    .capa {
+        opacity: 1;
+        background: transparent;
+        color: #000;
+        padding: 8px;
+    }
+
+    .capa p {
+        font-size: 10pt;
+    }
+
+    .sobre {
+        background-color: #fff;
+        border: 1px solid #ccc;
+    }
+}
+
+/* ESCRITORIO GRANDE: 4 tarjetas por fila */
+@media (width >= 1400px) {
+    .tarjeta {
+        max-width: calc(25% - 17px);
+    }
+}
